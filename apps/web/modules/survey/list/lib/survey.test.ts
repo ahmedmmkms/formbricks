@@ -638,6 +638,39 @@ describe("copySurveyToOtherEnvironment", () => {
     );
   });
 
+  test("should accept API clone overrides without assigning a user creator", async () => {
+    vi.mocked(getProjectWithLanguagesByEnvironmentId).mockReset();
+    vi.mocked(getProjectWithLanguagesByEnvironmentId).mockResolvedValue(mockSourceProject);
+
+    await copySurveyToOtherEnvironment(environmentId, surveyId, environmentId, undefined, {
+      name: "PROG-CS-CourseEval-CS101-2023-2026",
+      autoComplete: 27,
+    });
+
+    const createCall = vi.mocked(prisma.survey.create).mock.calls[0][0];
+    expect(createCall.data).toMatchObject({
+      name: "PROG-CS-CourseEval-CS101-2023-2026",
+      autoComplete: 27,
+      status: "draft",
+      languages: {
+        create: [
+          expect.objectContaining({
+            default: true,
+            enabled: true,
+            language: {
+              connectOrCreate: expect.objectContaining({
+                where: {
+                  projectId_code: { code: "en", projectId: sourceProjectId },
+                },
+              }),
+            },
+          }),
+        ],
+      },
+    });
+    expect(createCall.data).not.toHaveProperty("creator");
+  });
+
   test("should handle private segment: create new private segment in target", async () => {
     const surveyWithPrivateSegment = {
       ...mockExistingSurveyDetails,

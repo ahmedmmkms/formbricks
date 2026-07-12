@@ -200,6 +200,21 @@ const getExistingSurvey = async (surveyId: string) => {
     select: {
       name: true,
       type: true,
+      redirectUrl: true,
+      autoClose: true,
+      autoComplete: true,
+      delay: true,
+      displayPercentage: true,
+      isVerifyEmailEnabled: true,
+      isSingleResponsePerEmailEnabled: true,
+      isBackButtonHidden: true,
+      isCaptureIpEnabled: true,
+      pin: true,
+      showLanguageSwitch: true,
+      recaptcha: true,
+      metadata: true,
+      customHeadScripts: true,
+      customHeadScriptsMode: true,
       languages: {
         select: {
           default: true,
@@ -246,11 +261,17 @@ const getExistingSurvey = async (surveyId: string) => {
   });
 };
 
+export type TSurveyCopyOptions = {
+  name?: string;
+  autoComplete?: number;
+};
+
 export const copySurveyToOtherEnvironment = async (
   environmentId: string,
   surveyId: string,
   targetEnvironmentId: string,
-  userId: string
+  userId?: string,
+  options?: TSurveyCopyOptions
 ) => {
   try {
     const isSameEnvironment = environmentId === targetEnvironmentId;
@@ -304,9 +325,10 @@ export const copySurveyToOtherEnvironment = async (
     const surveyData: Prisma.SurveyCreateInput = {
       ...restExistingSurvey,
       id: createId(),
-      name: `${existingSurvey.name} ${t("common.duplicate_copy")}`,
+      name: options?.name ?? `${existingSurvey.name} ${t("common.duplicate_copy")}`,
       type: existingSurvey.type,
       status: "draft",
+      autoComplete: options?.autoComplete ?? existingSurvey.autoComplete,
       welcomeCard: structuredClone(existingSurvey.welcomeCard),
       blocks: structuredClone(existingSurvey.blocks),
       endings: structuredClone(existingSurvey.endings),
@@ -444,11 +466,15 @@ export const copySurveyToOtherEnvironment = async (
           id: targetEnvironmentId,
         },
       },
-      creator: {
-        connect: {
-          id: userId,
-        },
-      },
+      ...(userId
+        ? {
+            creator: {
+              connect: {
+                id: userId,
+              },
+            },
+          }
+        : {}),
       surveyClosedMessage: existingSurvey.surveyClosedMessage
         ? structuredClone(existingSurvey.surveyClosedMessage)
         : Prisma.JsonNull,
