@@ -109,6 +109,12 @@
     "thanks_for_upgrading": "Nagyon köszönjük, hogy frissítette a Formbricks előfizetését.",
     "upgrade_successful": "A frissítés sikeres"
   },
+  "branding": {
+    "faculty_logo": "Minia University Faculty of Engineering logo",
+    "faculty_name": "Minia University – Faculty of Engineering",
+    "minia_engineering_feedback": "Minia Engineering Feedback",
+    "slogan": "Minia Engineering Feedback, powered by Formbricks"
+  },
   "c": {
     "link_expired": "A hivatkozása lejárt.",
     "link_expired_description": "Az Ön által használt hivatkozás már nem érvényes."
@@ -741,7 +747,6 @@
       "upload_contacts_modal_upload_btn": "Partnerek feltöltése",
       "upload_contacts_success": "A partnerek sikeresen feltöltve"
     },
-    "formbricks_logo": "Formbricks logó",
     "integrations": {
       "activepieces_integration_description": "A Formbricks azonnali összekapcsolása népszerű alkalmazásokkal a feladatok kódolás nélküli automatizálásához.",
       "additional_settings": "További beállítások",

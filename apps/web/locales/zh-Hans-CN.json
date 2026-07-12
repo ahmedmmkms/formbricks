@@ -109,6 +109,12 @@
     "thanks_for_upgrading": "非常感谢您升级 Formbricks 订阅。",
     "upgrade_successful": "升级 成功"
   },
+  "branding": {
+    "faculty_logo": "Minia University Faculty of Engineering logo",
+    "faculty_name": "Minia University – Faculty of Engineering",
+    "minia_engineering_feedback": "Minia Engineering Feedback",
+    "slogan": "Minia Engineering Feedback, powered by Formbricks"
+  },
   "c": {
     "link_expired": "您的 链接 已过期。",
     "link_expired_description": "您 使用 的 链接 已失效。"
@@ -741,7 +747,6 @@
       "upload_contacts_modal_upload_btn": "上传 联系人",
       "upload_contacts_success": "联系人上传成功"
     },
-    "formbricks_logo": "Formbricks Logo",
     "integrations": {
       "activepieces_integration_description": "立即连接 Formbricks 和流行应用，免编程自动化任务。",
       "additional_settings": "附加 设置",

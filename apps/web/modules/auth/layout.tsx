@@ -24,7 +24,9 @@ export const AuthLayout = async ({ children }: { children: React.ReactNode }) =>
       <Toaster />
       <div className="min-h-screen bg-slate-50">
         <div className="isolate bg-white">
-          <div className="flex min-h-screen bg-gradient-radial from-slate-200 to-slate-50">{children}</div>
+          <div className="flex min-h-screen bg-gradient-radial from-[var(--minia-eng-surface)] to-white">
+            {children}
+          </div>
         </div>
       </div>
     </>

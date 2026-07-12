@@ -3,8 +3,13 @@
 @tailwind utilities;
 
 :root {
+  --minia-eng-primary: #206c68;
+  --minia-eng-secondary: #35a69e;
+  --minia-eng-accent: #684f1e;
+  --minia-eng-surface: #e8f3f2;
+
   /* Brand Colors */
-  --formbricks-brand: #038178;
+  --formbricks-brand: var(--minia-eng-primary);
 
   /* Fill Colors */
   --formbricks-fill-primary: #fefefe;
@@ -28,7 +33,7 @@
 
 .dark {
   /* Brand Colors */
-  --formbricks-brand: #038178;
+  --formbricks-brand: var(--minia-eng-secondary);
 
   /* Fill Colors */
   --formbricks-fill-primary: #0f172a;

@@ -15,10 +15,10 @@ import "../modules/ui/globals.css";
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Formbricks",
-    default: "Formbricks",
+    template: "%s | Minia Engineering Feedback",
+    default: "Minia Engineering Feedback",
   },
-  description: "Open-Source Survey Suite",
+  description: "Minia Engineering Feedback, powered by Formbricks.",
 };
 
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {

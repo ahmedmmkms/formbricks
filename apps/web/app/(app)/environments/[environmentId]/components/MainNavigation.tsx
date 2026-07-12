@@ -17,7 +17,6 @@ import {
   UserCircleIcon,
   UserIcon,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
@@ -32,7 +31,6 @@ import {
 } from "@/app/(app)/environments/[environmentId]/actions";
 import { NavigationLink } from "@/app/(app)/environments/[environmentId]/components/NavigationLink";
 import { isNewerVersion } from "@/app/(app)/environments/[environmentId]/lib/utils";
-import FBLogo from "@/images/formbricks-wordmark.svg";
 import { cn } from "@/lib/cn";
 import { getBillingFallbackPath } from "@/lib/membership/navigation";
 import { getAccessFlags } from "@/lib/membership/utils";
@@ -54,6 +52,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/modules/ui/components/dropdown-menu";
+import { MiniaEngineeringBrand } from "@/modules/ui/components/minia-engineering-brand";
 import { ModalButton } from "@/modules/ui/components/upgrade-prompt";
 import packageJson from "../../../../../package.json";
 
@@ -489,15 +488,28 @@ export const MainNavigation = ({
           <div>
             {/* Logo and Toggle */}
 
-            <div className="flex items-center justify-between px-3 pb-4">
+            <div
+              className={cn(
+                "flex px-3 pb-4",
+                isCollapsed ? "flex-col items-center gap-3" : "items-center justify-between"
+              )}>
               {!isCollapsed && (
                 <Link
                   href={mainNavigationLink}
+                  aria-label={t("branding.minia_engineering_feedback")}
                   className={cn(
                     "flex items-center justify-center transition-opacity duration-100",
                     isTextVisible ? "opacity-0" : "opacity-100"
                   )}>
-                  <Image src={FBLogo} width={160} height={30} alt={t("environments.formbricks_logo")} />
+                  <MiniaEngineeringBrand variant="sidebar" />
+                </Link>
+              )}
+              {isCollapsed && (
+                <Link
+                  href={mainNavigationLink}
+                  aria-label={t("branding.minia_engineering_feedback")}
+                  className="flex items-center justify-center">
+                  <MiniaEngineeringBrand variant="compact" />
                 </Link>
               )}
               <Button

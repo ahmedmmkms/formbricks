@@ -109,6 +109,12 @@
     "thanks_for_upgrading": "Спасибо за обновление вашей подписки Formbricks.",
     "upgrade_successful": "Обновление прошло успешно"
   },
+  "branding": {
+    "faculty_logo": "Minia University Faculty of Engineering logo",
+    "faculty_name": "Minia University – Faculty of Engineering",
+    "minia_engineering_feedback": "Minia Engineering Feedback",
+    "slogan": "Minia Engineering Feedback, powered by Formbricks"
+  },
   "c": {
     "link_expired": "Ваша ссылка истекла.",
     "link_expired_description": "Ссылка, которой вы воспользовались, больше не действительна."
@@ -741,7 +747,6 @@
       "upload_contacts_modal_upload_btn": "Загрузить контакты",
       "upload_contacts_success": "Контакты успешно загружены"
     },
-    "formbricks_logo": "Логотип Formbricks",
     "integrations": {
       "activepieces_integration_description": "Мгновенно подключайте Formbricks к популярным приложениям для автоматизации задач без программирования.",
       "additional_settings": "Дополнительные настройки",

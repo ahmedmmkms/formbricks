@@ -109,6 +109,12 @@
     "thanks_for_upgrading": "非常感謝您升級您的 Formbricks 訂閱。",
     "upgrade_successful": "升級成功"
   },
+  "branding": {
+    "faculty_logo": "Minia University Faculty of Engineering logo",
+    "faculty_name": "Minia University – Faculty of Engineering",
+    "minia_engineering_feedback": "Minia Engineering Feedback",
+    "slogan": "Minia Engineering Feedback, powered by Formbricks"
+  },
   "c": {
     "link_expired": "您 的 連結 已過期。",
     "link_expired_description": "您 使用 的 連結 已無效。"
@@ -741,7 +747,6 @@
       "upload_contacts_modal_upload_btn": "上傳聯絡人",
       "upload_contacts_success": "聯絡人已成功上傳"
     },
-    "formbricks_logo": "Formbricks 標誌",
     "integrations": {
       "activepieces_integration_description": "立即將 Formbricks 與熱門應用程式連接，以在無需編碼的情況下自動執行任務。",
       "additional_settings": "其他設定",
